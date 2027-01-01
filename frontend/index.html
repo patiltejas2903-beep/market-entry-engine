@@ -67,7 +67,7 @@ const html=htm.bind(React.createElement),{useState,useEffect}=React;
 const fields={price:["Price per patient per month (Rs)",300],ceiling:["NPPA ceiling, same unit",0],
 treated_pct:["Patients treated (%)",50],share_pct:["Your market share (%)",3],margin_pct:["Gross margin (%)",60],
 reps:["Sales reps per district",6],rep_cost:["Cost per rep per month (Rs)",60000],launch_cost:["Launch cost (Rs)",5000000],
-w_demand:["Weight: demand",50],w_access:["Weight: pharmacy access",25],w_competition:["Weight: low competition",25]};
+w_demand:["Weight: diabetes patients",50],w_prevalence:["Weight: prevalence",25],w_urban:["Weight: urban share",25]};
 const lakh=v=>(v/1e5).toFixed(1);
 function App(){
  const [v,setV]=useState(Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,f[1]])));
