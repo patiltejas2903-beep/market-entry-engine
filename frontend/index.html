@@ -11,7 +11,21 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px so
 td:first-child,th:first-child{text-align:left}.scroll{overflow-x:auto}
 @media(max-width:700px){main{grid-template-columns:1fr}}
 </style>
-<div id="root"></div>
+<div style="position:fixed;inset:0;overflow:auto;background:#f3f6f5;padding:32px;z-index:10">
+  <div style="max-width:620px;margin:auto">
+    <h1>Pharma Market Entry Decision Engine</h1>
+    <p>A pharma company wants to launch a product. Which district should it start with? This tool helps you decide.</p>
+    <h3>How to use it</h3>
+    <ol>
+      <li>Change the price, market share or sales team size.</li>
+      <li>See which district ranks first and whether it makes a profit.</li>
+      <li>Check what happens if your assumptions are 20% wrong.</li>
+    </ol>
+    <p><small>Uses made-up sample data, for demonstration only.</small></p>
+    <button style="padding:12px 24px;font-size:16px;background:#0b7a66;color:#fff;border:0;border-radius:6px;cursor:pointer" onclick="this.parentElement.parentElement.remove()">Try the tool</button>
+  </div>
+</div>
+ <div id="root"></div>
 <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.js"></script>
