@@ -10,6 +10,7 @@ ROOT = Path(__file__).parent
 class Inputs(BaseModel):
     price: float = Field(300, gt=0)        # Rs per patient per month
     ceiling: float = Field(0, ge=0)        # same unit; 0 = not entered
+    adults_pct: float = Field(70, ge=0, le=100)  # assumed share aged 15+
     treated_pct: float = Field(50, ge=0, le=100)
     share_pct: float = Field(3, ge=0, le=100)
     margin_pct: float = Field(60, ge=0, le=100)
@@ -17,8 +18,8 @@ class Inputs(BaseModel):
     rep_cost: float = Field(60000, ge=0)   # Rs per month
     launch_cost: float = Field(5000000, ge=0)
     w_demand: float = Field(50, ge=0)
-    w_access: float = Field(25, ge=0)
-    w_competition: float = Field(25, ge=0)
+    w_prevalence: float = Field(25, ge=0)
+    w_urban: float = Field(25, ge=0)
 
 def load():
     with open(ROOT / "districts.csv") as f:
@@ -26,11 +27,12 @@ def load():
                 for r in csv.DictReader(f)]
 
 def finance(d, p):
-    patients = d["population"] * d["prevalence_pct"] / 100
+    sugar = (d["sugar_women_pct"] + d["sugar_men_pct"]) / 2
+    patients = d["population_2011"] * p.adults_pct/100 * sugar/100
     revenue = patients * p.treated_pct/100 * p.share_pct/100 * p.price * 12
     profit = revenue * p.margin_pct/100 - p.reps * p.rep_cost * 12
     months = p.launch_cost / profit * 12 if profit > 0 else None
-    return {"patients": patients, "revenue": revenue, "profit": profit, "breakeven": months}
+    return {"sugar_pct": sugar, "patients": patients, "revenue": revenue, "profit": profit, "breakeven": months}
 
 def scale(values):
     lo, hi = min(values), max(values)
@@ -40,12 +42,12 @@ def rank(p):
     rows = load()
     fin = [finance(d, p) for d in rows]
     demand = scale([f["patients"] for f in fin])
-    access = scale([d["pharmacies"] / f["patients"] for d, f in zip(rows, fin)])
-    comp = scale([-d["competitors"] for d in rows])
-    total = (p.w_demand + p.w_access + p.w_competition) or 1
+    prevalence = scale([f["sugar_pct"] for f in fin])
+    urban = scale([d["urban_pct"] for d in rows])
+    total = (p.w_demand + p.w_prevalence + p.w_urban) or 1
     out = []
-    for d, f, a, b, c in zip(rows, fin, demand, access, comp):
-        score = 100 * (p.w_demand*a + p.w_access*b + p.w_competition*c) / total
+    for d, f, a, b, c in zip(rows, fin, demand, prevalence, urban):
+        score = 100 * (p.w_demand*a + p.w_prevalence*b + p.w_urban*c) / total
         out.append({**d, **f, "score": round(score, 1)})
     return sorted(out, key=lambda r: -r["score"])
 

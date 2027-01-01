@@ -1,7 +1,21 @@
-district,population,prevalence_pct,pharmacies,competitors
-District A,3200000,11.2,2100,18
-District B,1800000,9.4,900,9
-District C,4100000,8.1,1900,22
-District D,950000,12.5,420,5
-District E,2500000,7.3,1500,11
-District F,1400000,10.1,610,7
+district,population_2011,sugar_women_pct,sugar_men_pct,urban_pct
+Pune,9429408,12.3,15.1,63.8
+Nashik,6107187,10.3,12.0,45.8
+Nagpur,4653570,10.7,12.8,67.1
+Ahmednagar,4543159,11.0,12.5,21.3
+Solapur,4317756,11.1,12.2,32.5
+Jalgaon,4229917,12.8,15.2,31.9
+Kolhapur,3876001,14.2,16.5,32.5
+Aurangabad,3701282,13.1,14.1,43.6
+Nanded,3361292,9.1,12.1,28.1
+Satara,3003741,12.0,12.9,20.6
+Amravati,2888445,10.3,13.1,34.9
+Sangli,2822143,15.2,18.0,26.6
+Yavatmal,2772348,10.6,10.7,21.2
+Raigarh,2634200,11.5,13.5,39.3
+Buldana,2586258,10.2,9.0,21.0
+Bid,2585049,10.5,12.9,19.4
+Latur,2454196,10.2,11.1,26.8
+Chandrapur,2204307,8.8,11.3,34.1
+Dhule,2050862,13.4,15.3,27.6
+Jalna,1959046,11.0,13.0,19.5
