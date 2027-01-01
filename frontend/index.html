@@ -55,7 +55,7 @@ h2{color:#6d28d9}
  <div class="card"><b>⚠️</b>Test what happens if you're wrong</div>
 </div>
 <button onclick="document.getElementById('welcome').remove()">Try the tool →</button>
-<p style="margin-top:24px"><small>Uses made-up sample data, for demonstration only.</small></p>
+<p style="margin-top:24px"><small>NFHS-5 and Census 2011 data; business inputs are assumptions.</small></p>
 </div>
  <div id="root"></div>
 <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
@@ -84,7 +84,7 @@ function App(){
  <aside>${Object.entries(fields).map(([k,f])=>html`<label key=${k}>${f[0]}
   <input type="number" min="0" value=${v[k]} onChange=${e=>setV({...v,[k]:e.target.value===""?"":+e.target.value})}/></label>`)}</aside>
  <section>${err&&html`<p role="alert">${err}</p>`}${res&&html`<div>
- <p class="memo" key=${res.memo}>${res.memo}</p><p>${res.price_flag} Sample data, for demonstration only.</p><div id="chart"></div>
+ <p class="memo" key=${res.memo}>${res.memo}</p><p>${res.price_flag} NFHS-5 and Census 2011 data; business inputs are assumptions.</p><div id="chart"></div>
   <div class="scroll"><table><tr><th>District</th><th>Score</th><th>Profit (Rs lakh/yr)</th><th>Break-even (months)</th></tr>
   ${res.rows.map(r=>html`<tr key=${r.district}><td>${r.district}</td><td>${r.score}</td><td>${lakh(r.profit)}</td><td>${r.breakeven===null?"Never":Math.ceil(r.breakeven)}</td></tr>`)}</table></div>
   <h2>What if an assumption is 20% off?</h2>
