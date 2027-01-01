@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market Entry Engine</title>
+<style>
+body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f3f6f5;color:#14302b}
+main{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;padding:24px;max-width:1100px;margin:auto}
+h1{grid-column:1/-1;margin:0}label{display:block;margin-bottom:8px}
+input{width:100%;box-sizing:border-box;padding:6px;border:1px solid #9bb5ae;border-radius:4px}
+.memo{font-size:20px;border-left:5px solid #0b7a66;padding-left:16px}
+table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #cddad6;text-align:right}
+td:first-child,th:first-child{text-align:left}.scroll{overflow-x:auto}
+@media(max-width:700px){main{grid-template-columns:1fr}}
+</style>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.js"></script>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script>
+const html=htm.bind(React.createElement),{useState,useEffect}=React;
+const fields={price:["Price per patient per month (Rs)",300],ceiling:["NPPA ceiling, same unit",0],
+treated_pct:["Patients treated (%)",50],share_pct:["Your market share (%)",3],margin_pct:["Gross margin (%)",60],
+reps:["Sales reps per district",6],rep_cost:["Cost per rep per month (Rs)",60000],launch_cost:["Launch cost (Rs)",5000000],
+w_demand:["Weight: demand",50],w_access:["Weight: pharmacy access",25],w_competition:["Weight: low competition",25]};
+const lakh=v=>(v/1e5).toFixed(1);
+function App(){
+ const [v,setV]=useState(Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,f[1]])));
+ const [res,setRes]=useState(null),[err,setErr]=useState("");
+ useEffect(()=>{let live=true;
+  fetch("/api/analyse",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(v)})
+  .then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(live){setRes(d);setErr("")}})
+  .catch(()=>live&&setErr("Could not calculate. Check your inputs and that the server is running."));
+  return()=>{live=false}},[v]);
+ useEffect(()=>{if(res&&window.Plotly)Plotly.react("chart",[{type:"bar",x:res.rows.map(r=>r.district),
+  y:res.rows.map(r=>r.score),marker:{color:"#0b7a66"}}],{title:{text:"Opportunity score"},height:300,
+  paper_bgcolor:"transparent",plot_bgcolor:"transparent"},{responsive:true})},[res]);
+ return html`<main><h1>Where should we launch first?</h1>
+ <aside>${Object.entries(fields).map(([k,f])=>html`<label key=${k}>${f[0]}
+  <input type="number" min="0" value=${v[k]} onChange=${e=>setV({...v,[k]:e.target.value===""?"":+e.target.value})}/></label>`)}</aside>
+ <section>${err&&html`<p role="alert">${err}</p>`}${res&&html`<div>
+  <p class="memo">${res.memo}</p><p>${res.price_flag} Sample data, for demonstration only.</p><div id="chart"></div>
+  <div class="scroll"><table><tr><th>District</th><th>Score</th><th>Profit (Rs lakh/yr)</th><th>Break-even (months)</th></tr>
+  ${res.rows.map(r=>html`<tr key=${r.district}><td>${r.district}</td><td>${r.score}</td><td>${lakh(r.profit)}</td><td>${r.breakeven===null?"Never":Math.ceil(r.breakeven)}</td></tr>`)}</table></div>
+  <h2>What if an assumption is 20% off?</h2>
+  <div class="scroll"><table><tr><th>Assumption</th><th>Profit at −20%</th><th>Profit at +20%</th><th>Changes profit/loss?</th></tr>
+  ${res.sensitivity.map(s=>html`<tr key=${s.label}><td>${s.label}</td><td>${lakh(s.low)}</td><td>${lakh(s.high)}</td><td>${s.flips?"Yes":"No"}</td></tr>`)}</table></div></div>`}</section></main>`}
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
+</script></html>
