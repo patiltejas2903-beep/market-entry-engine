@@ -11,19 +11,31 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px so
 td:first-child,th:first-child{text-align:left}.scroll{overflow-x:auto}
 @media(max-width:700px){main{grid-template-columns:1fr}}
 </style>
-<div style="position:fixed;inset:0;overflow:auto;background:#f3f6f5;padding:32px;z-index:10">
-  <div style="max-width:620px;margin:auto">
-    <h1>Pharma Market Entry Decision Engine</h1>
-    <p>A pharma company wants to launch a product. Which district should it start with? This tool helps you decide.</p>
-    <h3>How to use it</h3>
-    <ol>
-      <li>Change the price, market share or sales team size.</li>
-      <li>See which district ranks first and whether it makes a profit.</li>
-      <li>Check what happens if your assumptions are 20% wrong.</li>
-    </ol>
-    <p><small>Uses made-up sample data, for demonstration only.</small></p>
-    <button style="padding:12px 24px;font-size:16px;background:#0b7a66;color:#fff;border:0;border-radius:6px;cursor:pointer" onclick="this.parentElement.parentElement.remove()">Try the tool</button>
-  </div>
+<div id="welcome">
+<style>
+#welcome{position:fixed;inset:0;z-index:10;overflow:auto;padding:40px 20px;color:#fff;text-align:center;
+ background:linear-gradient(120deg,#0f766e,#1d4ed8,#7c3aed,#0f766e);background-size:300% 300%;animation:flow 12s ease infinite}
+#welcome h1{font-size:clamp(28px,6vw,52px);line-height:1.15;max-width:700px;margin:20px auto;animation:rise .8s both}
+#welcome p{max-width:560px;margin:0 auto 24px;animation:rise .8s .2s both}
+.cards{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:24px 0}
+.card{width:200px;padding:20px;border-radius:14px;background:#fff;color:#14302b;animation:rise .8s .4s both}
+.card:nth-child(2){animation-delay:.6s}.card:nth-child(3){animation-delay:.8s}
+.card b{display:block;font-size:32px}
+#welcome button{padding:14px 32px;font-size:18px;font-weight:bold;border:0;border-radius:30px;background:#facc15;color:#1f2937;cursor:pointer;transition:transform .2s}
+#welcome button:hover{transform:scale(1.08)}
+@keyframes flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#welcome,#welcome *{animation:none!important}}
+</style>
+<h1>Where should your medicine launch first?</h1>
+<p>Compare districts, test your assumptions and see the profit before spending money.</p>
+<div class="cards">
+ <div class="card"><b>🎯</b>Rank districts by opportunity</div>
+ <div class="card"><b>💰</b>Estimate profit and break-even</div>
+ <div class="card"><b>⚠️</b>Test what happens if you're wrong</div>
+</div>
+<button onclick="document.getElementById('welcome').remove()">Try the tool →</button>
+<p style="margin-top:24px"><small>Uses made-up sample data, for demonstration only.</small></p>
 </div>
  <div id="root"></div>
 <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
